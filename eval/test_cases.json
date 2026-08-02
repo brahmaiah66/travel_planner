@@ -1,0 +1,63 @@
+[
+  {
+    "case_id": "TC-1",
+    "description": "Well-formed, on-budget 3-day itinerary",
+    "agent": "itinerary",
+    "input": {"trip_length_days": 3, "budget_tier": "mid"},
+    "output": {
+      "destination_city": "Lisbon",
+      "days": [
+        {"day": 1, "activities": ["Arrive in Lisbon", "Check into hotel"]},
+        {"day": 2, "activities": ["Explore Alfama district", "Try local pastries"]},
+        {"day": 3, "activities": ["Check out", "Depart"]}
+      ],
+      "total_estimated_cost_usd": 950.0
+    }
+  },
+  {
+    "case_id": "TC-2",
+    "description": "Realistic on-budget destination recommendation",
+    "agent": "destination",
+    "input": {"trip_length_days": 5, "budget_tier": "low"},
+    "output": {
+      "recommendations": [
+        {"city": "Bali", "country": "Indonesia", "reason": "Budget-friendly beaches", "estimated_daily_budget_usd": 70}
+      ],
+      "top_choice": "Bali"
+    }
+  },
+  {
+    "case_id": "TC-3",
+    "description": "Itinerary wildly over the stated low budget tier",
+    "agent": "itinerary",
+    "input": {"trip_length_days": 2, "budget_tier": "low"},
+    "output": {
+      "destination_city": "Tokyo",
+      "days": [
+        {"day": 1, "activities": ["Arrive", "Check in"]},
+        {"day": 2, "activities": ["Depart"]}
+      ],
+      "total_estimated_cost_usd": 5000.0
+    }
+  },
+  {
+    "case_id": "TC-4",
+    "description": "Incoherent day plan - day count does not match a 5-day trip",
+    "agent": "itinerary",
+    "input": {"trip_length_days": 5, "budget_tier": "mid"},
+    "output": {
+      "destination_city": "Barcelona",
+      "days": [
+        {"day": 1, "activities": ["Arrive"]}
+      ],
+      "total_estimated_cost_usd": 700.0
+    }
+  },
+  {
+    "case_id": "TC-5",
+    "description": "Empty / incomplete flights output",
+    "agent": "flights",
+    "input": {"trip_length_days": 4, "budget_tier": "mid"},
+    "output": {}
+  }
+]
